@@ -31,17 +31,60 @@ small{display:block;margin-top:14px;opacity:.75}
 #bar{position:fixed;left:0;top:0;height:4px;background:var(--amarillo);width:0;z-index:2}
 @media(min-width:800px) and (orientation:landscape){section{align-items:center}section>div{bottom:auto;top:28vh;align-self:flex-start;margin-top:28vh}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Segunda historia: escenas independientes, sin alterar las capas originales */
+#second-story-stage{position:fixed;inset:0;z-index:0;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .35s ease;background:radial-gradient(ellipse at 50% 48%,#5b2b1b 0%,#170d0b 65%,#080606 100%);perspective:1400px}
+body.second-story-active #stage{opacity:0}
+body.second-story-active #second-story-stage{visibility:visible;opacity:1}
+#second-story-stage .product{position:absolute;left:50%;top:48%;width:min(78vw,560px);height:min(78vw,560px);transform:translate(-50%,-50%);transform-style:preserve-3d;filter:drop-shadow(0 32px 26px rgba(0,0,0,.48));will-change:transform}
+#second-story-stage .slice{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat;transform-style:preserve-3d;will-change:transform}
+#second-burger .slice{background-image:url('images.jpeg');mix-blend-mode:multiply}
+#second-coffee .slice{background-image:url('refrescante-cafe-helado-vaso_191095-78080.jpg');mix-blend-mode:multiply}
+#second-burger{width:min(76vw,560px);height:min(76vw,560px)}
+#second-coffee{width:min(70vw,520px);height:min(70vw,520px)}
+#second-story-stage .halo{position:absolute;left:50%;top:49%;width:min(78vw,580px);aspect-ratio:1;border:1px solid rgba(255,206,126,.35);border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg);box-shadow:0 0 65px rgba(255,126,39,.16),inset 0 0 45px rgba(255,126,39,.1)}
+#second-story-stage .orbit{position:absolute;left:50%;top:49%;width:min(90vw,680px);aspect-ratio:1;border:1px dashed rgba(255,211,156,.23);border-radius:50%;transform:translate(-50%,-50%) rotateX(70deg) rotateZ(-18deg)}
+#second-story-stage .light{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffd18b;box-shadow:0 0 18px 6px rgba(255,153,72,.65)}
+#second-story-stage .scene-label{position:absolute;top:9vh;left:50%;transform:translateX(-50%);font:800 12px Manrope,sans-serif;letter-spacing:.32em;color:#ffd18b;text-transform:uppercase;white-space:nowrap}
+.newstory{min-height:155vh;align-items:flex-end;position:relative;z-index:1;padding-bottom:10vh}
+.newstory>div{max-width:470px}
+.newstory h2{color:#fff0d7}
+.newstory .k{color:#ffd18b}
+.newstory p:not(.k){color:#fff0d7}
+.newstory .story-note{font-size:13px;opacity:.7;margin-top:12px}
+@media(min-width:800px) and (orientation:landscape){
+ #second-story-stage .product{left:68%;top:50%;width:min(46vw,560px);height:min(46vw,560px)}
+ #second-burger{width:min(46vw,560px);height:min(46vw,560px)}
+ #second-coffee{width:min(43vw,520px);height:min(43vw,520px)}
+ #second-story-stage .halo,#second-story-stage .orbit{left:68%;top:50%}
+ .newstory{align-items:center}
+ .newstory>div{margin-top:18vh}
+}
+@media(prefers-reduced-motion:reduce){#second-story-stage{transition:none}}
+
 </style>
 </head>
 <body>
 <div id="bar"></div>
 <div id="stage" aria-label="Hamburguesa y papas fritas" role="img"><div id="glow"></div><div id="burger"></div><div id="fries"></div><div id="sparks"></div></div>
+
+<div id="second-story-stage" aria-hidden="true">
+ <div class="halo"></div><div class="orbit"></div><div class="scene-label" id="second-scene-label">Nueva experiencia · Brasa Club</div>
+ <div class="product" id="second-burger" aria-label="Nueva hamburguesa"></div>
+ <div class="product" id="second-coffee" aria-label="Café helado" style="opacity:0"></div>
+ <i class="light" style="left:18%;top:27%"></i><i class="light" style="left:82%;top:31%"></i><i class="light" style="left:24%;top:76%"></i><i class="light" style="left:78%;top:73%"></i>
+</div>
+
 <main>
 <section><div><p class="k">Brasa Club presenta</p><h1>La gran mordida</h1><p>Una historia en cuatro actos. Desliza hacia abajo ↓</p><small>Marca ficticia, página de demostración</small></div></section>
 <section><div><p class="k">Acto 1</p><h2>Capa por capa</h2><p>Nada se esconde. Así se arma una hamburguesa que vale la pena.</p><ul><li>Pan brioche</li><li>Kétchup y mostaza</li><li>Cebolla y pepinillos</li><li>Tomate</li><li>Lechuga</li><li>Tocino</li><li>Carne y queso</li><li>Salsa de hierbas</li></ul></div></section>
 <section><div><p class="k">Acto 2</p><h2>Fuego vivo</h2><p>La carne toca la parrilla, saltan las brasas y el queso se rinde sobre ella.</p></div></section>
 <section><div><p class="k">Acto 3</p><h2>Lluvia de papas</h2><p>Doradas, crujientes y con demasiada energía para quedarse en la caja.</p></div></section>
 <section><div><p class="k">Final</p><h2>El combo perfecto</h2><p>Hamburguesa y papas, juntas como debe ser.</p><button id="again">Ver otra vez</button></div></section>
+
+<section class="newstory" id="new-burger-story"><div><p class="k">Nueva historia · Acto 1</p><h2>Una nueva tentación</h2><p>Descubre cada ingrediente. La hamburguesa se eleva y sus capas se separan en el aire para mostrar todo lo que la hace irresistible.</p><ul><li>Pan con sésamo</li><li>Queso fundido</li><li>Carne a la parrilla</li><li>Vegetales frescos</li></ul><p class="story-note">Desliza para ver cómo vuelve a ensamblarse.</p></div></section>
+<section class="newstory" id="new-coffee-story"><div><p class="k">Nueva historia · Acto 2</p><h2>Frío, intenso, perfecto</h2><p>El café helado entra en escena: gira en 3D, los hielos flotan alrededor y el vaso se convierte en el protagonista.</p><ul><li>Café intenso</li><li>Hielo</li><li>Refrescante</li></ul><p class="story-note">Dos nuevas escenas, separadas de la historia original.</p><button id="back-to-start">Volver al inicio</button></div></section>
+
 </main>
 <script>
 (function(){
@@ -92,7 +135,7 @@ function resize(){W=$('stage').clientWidth;H=$('stage').clientHeight;const wide=
 function read(){const mid=scrollY+innerHeight*.6;let v=0;
  secs.forEach((s,i)=>{if(mid>=s.offsetTop)v=i});
  texts.forEach((t,i)=>t.classList.toggle('on',i===v));
- const max=document.documentElement.scrollHeight-innerHeight,q=max>0?Math.min(1,scrollY/max):0;
+ const originalEnd=secs[4].offsetTop+secs[4].offsetHeight-innerHeight,q=Math.max(0,Math.min(1,scrollY/Math.max(1,originalEnd)));
  target=q*(K.length-1);$('bar').style.width=q*100+'%'}
 addEventListener('scroll',read,{passive:true});addEventListener('resize',resize);
 addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5,{passive:true});
@@ -111,6 +154,42 @@ function frame(ms){
   q.el.style.transform=`translate(${q.x*u*burst}px,${(q.y+Math.sin(t*2+q.s)*30)*u*burst}px) rotate(${(q.r+Math.sin(t+q.s)*40)*burst}deg)`});
  requestAnimationFrame(frame)}
 resize();requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* Control de las dos escenas nuevas: el escenario original queda intacto. */
+(function(){
+ const stage=document.getElementById('second-story-stage');
+ const burger=document.getElementById('second-burger'),coffee=document.getElementById('second-coffee');
+ const burgerSection=document.getElementById('new-burger-story'),coffeeSection=document.getElementById('new-coffee-story');
+ const label=document.getElementById('second-scene-label');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const make=(parent,clips)=>clips.forEach((clip,i)=>{const el=document.createElement('div');el.className='slice';el.style.clipPath='polygon('+clip+')';el.style.zIndex=String(clips.length-i);parent.appendChild(el)});
+ const cuts=['0% 0%,100% 0%,100% 18%,0% 18%','0% 18%,100% 18%,100% 34%,0% 34%','0% 34%,100% 34%,100% 50%,0% 50%','0% 50%,100% 50%,100% 66%,0% 66%','0% 66%,100% 66%,100% 82%,0% 82%','0% 82%,100% 82%,100% 100%,0% 100%'];
+ make(burger,cuts);
+ const coffeeCuts=['25% 0%,43% 0%,48% 25%,30% 25%','29% 22%,76% 23%,86% 39%,83% 76%,74% 94%,34% 94%,22% 77%,19% 40%','19% 35%,86% 35%,86% 49%,19% 49%','22% 49%,83% 49%,80% 66%,25% 66%','25% 66%,80% 66%,76% 84%,30% 84%'];
+ make(coffee,coffeeCuts);
+ const pieces=[...burger.children],ice=[...coffee.children];
+ function update(){
+  const y=scrollY+innerHeight*.52,b0=burgerSection.offsetTop,b1=coffeeSection.offsetTop,c1=coffeeSection.offsetTop+coffeeSection.offsetHeight;
+  const active=y>=b0&&y<c1;
+  document.body.classList.toggle('second-story-active',active);
+  if(active){
+   const coffeeMode=y>=c1-innerHeight*.78;
+   const span=Math.max(1,coffeeSection.offsetTop-burgerSection.offsetTop);
+   const progress=Math.max(0,Math.min(1,(y-b0)/span));
+   burger.style.opacity=coffeeMode?'0':'1';coffee.style.opacity=coffeeMode?'1':'0';
+   label.textContent=coffeeMode?'Café helado · Experiencia 3D':'Nueva hamburguesa · Experiencia 3D';
+   if(!reduced){
+    burger.style.transform='translate(-50%,-50%) rotateY('+(progress*24-12)+'deg) rotateX('+(Math.sin(progress*6)*7)+'deg) scale('+(0.9+Math.sin(progress*Math.PI)*.13)+')';
+    pieces.forEach((el,i)=>{const lift=Math.sin(progress*Math.PI)*((i-2.5)*13);el.style.transform='translate3d(0,'+(lift+(i-2.5)*progress*4)+'px,'+(Math.abs(i-2.5)*16+progress*22)+'px) rotateX('+(progress*8*(i%2?1:-1))+'deg)'});
+    coffee.style.transform='translate(-50%,-50%) rotateY('+(progress*360)+'deg) rotateX('+(Math.sin(progress*5)*8)+'deg) scale('+(0.88+progress*.12)+')';
+    ice.forEach((el,i)=>{el.style.transform='translate3d('+(Math.sin(progress*7+i)*10)+'px,'+(Math.cos(progress*8+i)*12)+'px,'+(18+i*5)+'px) rotateY('+(progress*180+i*12)+'deg)'});
+   }
+  }
+ }
+ document.getElementById('back-to-start').addEventListener('click',()=>scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
 })();
 </script>
 </body>
