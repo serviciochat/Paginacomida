@@ -67,11 +67,7 @@ small{display:block;margin-top:14px;opacity:.75}
 <div id="bar"></div>
 <div id="stage" aria-label="Hamburguesa y papas fritas" role="img"><div id="glow"></div><div id="burger"></div><div id="fries"></div><div id="sparks"></div></div>
 
-<div id="second-story-stage" aria-hidden="true">
- <div class="halo"></div><div class="orbit"></div><div class="scene-label" id="second-scene-label">Nueva experiencia · Brasa Club</div>
- <div class="product" id="second-burger" aria-label="Nueva hamburguesa"></div>
- <i class="light" style="left:18%;top:27%"></i><i class="light" style="left:82%;top:31%"></i><i class="light" style="left:24%;top:76%"></i><i class="light" style="left:78%;top:73%"></i>
-</div>
+
 
 <main>
 <section><div><p class="k">Brasa Club presenta</p><h1>La gran mordida</h1><p>Una historia en cuatro actos. Desliza hacia abajo ↓</p><small>Marca ficticia, página de demostración</small></div></section>
@@ -107,7 +103,7 @@ small{display:block;margin-top:14px;opacity:.75}
 </main>
 <script>
 (function(){
-const $=i=>document.getElementById(i),secs=[...document.querySelectorAll('section')],texts=secs.map(s=>s.firstElementChild);
+const $=i=>document.getElementById(i),secs=[...document.querySelectorAll('main > section:not(#menu-catalog)')],texts=secs.map(s=>s.firstElementChild);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('again').onclick=()=>scrollTo({top:0,behavior:still?'auto':'smooth'});
 const burger=$('burger'),fries=$('fries'),glow=$('glow');
