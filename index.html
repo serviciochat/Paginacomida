@@ -33,33 +33,19 @@ small{display:block;margin-top:14px;opacity:.75}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 
-/* Catálogo visible, con fotografías en tarjetas estáticas */
-#menu-catalog{min-height:auto;display:block;padding:72px 5vw 100px;background:#fff3dc;color:#32140d;position:relative;z-index:4}
-#menu-catalog .menu-head{max-width:1100px;margin:0 auto 28px;text-shadow:none}
-#menu-catalog .menu-head .k{color:#a52a1c;letter-spacing:.14em;text-transform:uppercase}
-#menu-catalog .menu-head h2{color:#32140d}
-.menu-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.menu-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #38160d12;color:#32140d;display:flex;flex-direction:column;min-width:0}
-.menu-visual{height:175px;display:grid;place-items:center;background:#f4e7d5;overflow:hidden}
-.menu-visual img{display:block;width:100%;height:100%;object-fit:contain;padding:8px}
-.menu-visual img.zoom-burger{transform:scale(1.22)}
-.menu-visual img.zoom-fries{transform:scale(1.28)}
-.menu-visual.drink-visual{background:linear-gradient(145deg,#dceff0,#f9f0dc);font-size:72px}
-.menu-info{padding:15px;display:flex;flex-direction:column;gap:7px;flex:1}
-.menu-info h3{font:800 17px Manrope,sans-serif}
-.menu-info p{font-size:12px;color:#785f53;min-height:34px}
-.menu-buy{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
-.menu-price{font-weight:800;color:#9d2b1e;font-size:15px}
-.menu-add{margin:0;padding:10px 14px;font-size:13px;white-space:nowrap}
-#cart-fab{position:fixed;right:18px;bottom:18px;z-index:20;background:#ffc53d;color:#32140d;border:0;border-radius:999px;padding:13px 18px;box-shadow:0 8px 24px #0004;font-weight:800}
-#cart-panel{position:fixed;z-index:21;right:18px;bottom:78px;width:min(360px,calc(100vw - 36px));max-height:65vh;overflow:auto;background:#fff8ec;color:#32140d;border-radius:18px;padding:18px;box-shadow:0 18px 55px #0005;display:none}
-#cart-panel.open{display:block}
-.cart-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #ead8c5;font-size:13px}
-.cart-total{display:flex;justify-content:space-between;font-weight:800;padding-top:14px}
-#cart-panel button{margin-top:12px}
-.fly-item{position:fixed;z-index:30;pointer-events:none;font-size:46px;transition:transform .72s cubic-bezier(.2,.8,.2,1),opacity .72s ease;will-change:transform}
-@media(max-width:800px){.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.menu-visual{height:145px}#menu-catalog{padding:55px 16px 90px}}
-@media(max-width:360px){.menu-grid{gap:10px}.menu-info{padding:11px}.menu-info h3{font-size:15px}.menu-add{padding:9px 10px}}
+/* Sección de menú separada: no altera las escenas ni la animación original. */
+#menu-entry{min-height:55vh;justify-content:center;align-items:center;text-align:center;padding:60px 7vw}
+#menu-entry>div{position:static;opacity:1;transform:none;text-shadow:none}
+#menu-catalog[hidden]{display:none}
+#menu-catalog{min-height:100vh;display:block;padding:64px 6vw 90px;background:#b8261b;color:var(--crema)}
+#menu-catalog .menu-wrap{max-width:1050px;margin:auto}
+#menu-catalog h2{margin:32px 0 16px}
+#menu-catalog .menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
+#menu-catalog .menu-card{background:#fff3dc;color:#32140d;border-radius:16px;padding:20px;min-width:0}
+#menu-catalog .menu-card>span{font-size:38px;display:block;margin-bottom:10px}
+#menu-catalog .menu-card h3{font-size:18px;margin-bottom:6px}
+#menu-catalog .menu-card p{font-size:13px;color:#785f53}
+@media(max-width:650px){#menu-catalog .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
 </head>
@@ -71,28 +57,37 @@ small{display:block;margin-top:14px;opacity:.75}
 
 <main>
 <section><div><p class="k">Brasa Club presenta</p><h1>La gran mordida</h1><p>Una historia en cuatro actos. Desliza hacia abajo ↓</p><small>Marca ficticia, página de demostración</small></div></section>
-<section id="menu-catalog">
- <div class="menu-head"><p class="k">Brasa Club · Menú</p><h2>Elige tu favorito</h2><p>Hamburguesas, papas y bebidas. Añade tus productos al carrito.</p></div>
- <div class="menu-grid" id="menu-grid">
-  <article class="menu-card" data-kind="burger" data-id="brasa" data-name="Brasa clásica" data-price="185"><div class="menu-visual"><img src="images.jpeg" alt="Hamburguesa Brasa clásica"></div><div class="menu-info"><h3>Brasa clásica</h3><p>Carne a la parrilla, queso y salsa de la casa.</p><div class="menu-buy"><span class="menu-price">185 EGP</span><button class="menu-add">Añadir +</button></div></div></article>
-  <article class="menu-card" data-kind="burger" data-id="doble" data-name="Doble queso" data-price="235"><div class="menu-visual"><img class="zoom-burger" src="burger.webp" alt="Hamburguesa doble queso"></div><div class="menu-info"><h3>Doble queso</h3><p>Doble carne, queso cheddar y pepinillos.</p><div class="menu-buy"><span class="menu-price">235 EGP</span><button class="menu-add">Añadir +</button></div></div></article>
-  <article class="menu-card" data-kind="burger" data-id="crispy" data-name="Crispy chicken" data-price="195"><div class="menu-visual"><img src="images.jpeg" alt="Hamburguesa crispy chicken"></div><div class="menu-info"><h3>Crispy chicken</h3><p>Pollo crujiente, lechuga y mayonesa.</p><div class="menu-buy"><span class="menu-price">195 EGP</span><button class="menu-add">Añadir +</button></div></div></article>
-  <article class="menu-card" data-kind="burger" data-id="bbq" data-name="BBQ bacon" data-price="245"><div class="menu-visual"><img class="zoom-burger" src="burger.webp" alt="Hamburguesa BBQ bacon"></div><div class="menu-info"><h3>BBQ bacon</h3><p>Carne, bacon, cheddar y salsa barbacoa.</p><div class="menu-buy"><span class="menu-price">245 EGP</span><button class="menu-add">Añadir +</button></div></div></article>
-  <article class="menu-card" data-kind="fries" data-id="fries" data-name="Papas clásicas" data-price="65"><div class="menu-visual"><img src="papas.webp" alt="Papas fritas clásicas"></div><div class="menu-info"><h3>Papas clásicas</h3><p>Papas doradas con sal.</p><div class="menu-buy"><span class="menu-price">65 EGP</span><button class="menu-add">Añadir +</button></div></div></article>
-  <article class="menu-card" data-kind="fries" data-id="loaded" data-name="Papas cheddar" data-price="95"><div class="menu-visual"><img class="zoom-fries" src="papas.webp" alt="Papas fritas con cheddar"></div><div class="menu-info"><h3>Papas cheddar</h3><p>Papas crujientes con cheddar cremoso.</p><div class="menu-buy"><span class="menu-price">95 EGP</span><button class="menu-add">Añadir +</button></div></div></article>
-  <article class="menu-card" data-kind="drink" data-id="cola" data-name="Cola" data-price="45"><div class="menu-visual drink-visual"><span class="cup cola">🥤</span></div><div class="menu-info"><h3>Cola</h3><p>Bebida fría con hielo.</p><div class="menu-buy"><span class="menu-price">45 EGP</span><button class="menu-add">Añadir +</button></div></div></article>
-  <article class="menu-card" data-kind="drink" data-id="lemon" data-name="Limonada" data-price="55"><div class="menu-visual drink-visual"><span class="cup lemon">🍋🥤</span></div><div class="menu-info"><h3>Limonada</h3><p>Limonada fresca recién servida.</p><div class="menu-buy"><span class="menu-price">55 EGP</span><button class="menu-add">Añadir +</button></div></div></article>
-  <article class="menu-card" data-kind="drink" data-id="orange" data-name="Naranja" data-price="55"><div class="menu-visual drink-visual"><span class="cup orange">🍊🥤</span></div><div class="menu-info"><h3>Naranja</h3><p>Jugo de naranja frío.</p><div class="menu-buy"><span class="menu-price">55 EGP</span><button class="menu-add">Añadir +</button></div></div></article>
-  <article class="menu-card" data-kind="drink" data-id="water" data-name="Agua" data-price="25"><div class="menu-visual drink-visual"><span class="cup water">💧</span></div><div class="menu-info"><h3>Agua</h3><p>Agua mineral fría.</p><div class="menu-buy"><span class="menu-price">25 EGP</span><button class="menu-add">Añadir +</button></div></div></article>
- </div>
-</section>
-<button id="cart-fab" type="button" aria-label="Abrir carrito">🛒 Carrito <span id="cart-count">0</span></button>
-<aside id="cart-panel" aria-live="polite"><h3>Tu carrito</h3><div id="cart-lines"><p>Tu carrito está vacío.</p></div><div class="cart-total"><span>Total</span><span id="cart-total">0 EGP</span></div><button id="cart-close" type="button">Seguir comprando</button></aside>
 
 <section><div><p class="k">Acto 1</p><h2>Capa por capa</h2><p>Nada se esconde. Así se arma una hamburguesa que vale la pena.</p><ul><li>Pan brioche</li><li>Kétchup y mostaza</li><li>Cebolla y pepinillos</li><li>Tomate</li><li>Lechuga</li><li>Tocino</li><li>Carne y queso</li><li>Salsa de hierbas</li></ul></div></section>
 <section><div><p class="k">Acto 2</p><h2>Fuego vivo</h2><p>La carne toca la parrilla, saltan las brasas y el queso se rinde sobre ella.</p></div></section>
 <section><div><p class="k">Acto 3</p><h2>Lluvia de papas</h2><p>Doradas, crujientes y con demasiada energía para quedarse en la caja.</p></div></section>
 <section><div><p class="k">Final</p><h2>El combo perfecto</h2><p>Hamburguesa y papas, juntas como debe ser.</p><button id="again">Ver otra vez</button></div></section>
+<section id="menu-entry" aria-label="Abrir menú">
+ <div><p class="k">Brasa Club</p><h2>¿Qué se te antoja?</h2><button id="open-menu" type="button">Ver menú</button></div>
+</section>
+<section id="menu-catalog" aria-label="Menú" hidden>
+ <div class="menu-wrap">
+  <p class="k">Brasa Club · Menú</p><h2>Hamburguesas</h2>
+  <div class="menu-grid">
+   <article class="menu-card"><span>🍔</span><h3>Brasa clásica</h3><p>Carne a la parrilla, queso y salsa de la casa.</p></article>
+   <article class="menu-card"><span>🍔</span><h3>Doble queso</h3><p>Doble carne y queso cheddar.</p></article>
+   <article class="menu-card"><span>🍔</span><h3>Crispy chicken</h3><p>Pollo crujiente, lechuga y salsa.</p></article>
+   <article class="menu-card"><span>🍔</span><h3>BBQ</h3><p>Carne a la parrilla y salsa barbacoa.</p></article>
+  </div>
+  <h2>Papas</h2>
+  <div class="menu-grid">
+   <article class="menu-card"><span>🍟</span><h3>Papas clásicas</h3><p>Papas doradas con sal.</p></article>
+   <article class="menu-card"><span>🍟</span><h3>Papas con cheddar</h3><p>Papas crujientes con cheddar.</p></article>
+  </div>
+  <h2>Bebidas</h2>
+  <div class="menu-grid">
+   <article class="menu-card"><span>🥤</span><h3>Refresco</h3></article>
+   <article class="menu-card"><span>🍋</span><h3>Limonada</h3></article>
+   <article class="menu-card"><span>💧</span><h3>Agua</h3></article>
+  </div>
+  <button id="back-story" type="button">Volver a la historia</button>
+ </div>
+</section>
 
 
 
@@ -103,7 +98,7 @@ small{display:block;margin-top:14px;opacity:.75}
 </main>
 <script>
 (function(){
-const $=i=>document.getElementById(i),secs=[...document.querySelectorAll('main > section:not(#menu-catalog)')],texts=secs.map(s=>s.firstElementChild);
+const $=i=>document.getElementById(i),secs=[...document.querySelectorAll('main > section:not(#menu-catalog):not(#menu-entry)')],texts=secs.map(s=>s.firstElementChild);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('again').onclick=()=>scrollTo({top:0,behavior:still?'auto':'smooth'});
 const burger=$('burger'),fries=$('fries'),glow=$('glow');
@@ -172,36 +167,18 @@ resize();requestAnimationFrame(frame);
 })();
 </script>
 
-<script>
-/* Carrito demo: anima únicamente el producto que el usuario acaba de seleccionar. */
-(function(){
- const cart={},fab=document.getElementById('cart-fab'),panel=document.getElementById('cart-panel');
- const count=document.getElementById('cart-count'),lines=document.getElementById('cart-lines'),total=document.getElementById('cart-total');
- const money=n=>n.toLocaleString('es-EG')+' EGP';
- function render(){let qty=0,sum=0;lines.innerHTML='';Object.values(cart).forEach(p=>{qty+=p.qty;sum+=p.qty*p.price;const row=document.createElement('div');row.className='cart-line';row.textContent=p.name+' × '+p.qty+' — '+money(p.qty*p.price);lines.appendChild(row)});
-  if(!qty)lines.innerHTML='<p>Tu carrito está vacío.</p>';count.textContent=qty;total.textContent=money(sum)}
- function fly(card){const visual=card.querySelector('.menu-visual'),r=visual.getBoundingClientRect(),target=fab.getBoundingClientRect(),el=document.createElement('div');
-  el.className='fly-item';el.textContent=visual.textContent;el.style.left=(r.left+r.width/2-24)+'px';el.style.top=(r.top+r.height/2-24)+'px';document.body.appendChild(el);
-  requestAnimationFrame(()=>{el.style.transform='translate('+(target.left+target.width/2-r.left-r.width/2)+'px,'+(target.top+target.height/2-r.top-r.height/2)+'px) scale(.18) rotate(18deg)';el.style.opacity='.15'});
-  setTimeout(()=>el.remove(),780);
- }
- document.querySelectorAll('.menu-add').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('.menu-card'),id=card.dataset.id;
-  if(!cart[id])cart[id]={name:card.dataset.name,price:Number(card.dataset.price),qty:0};cart[id].qty++;fly(card);render();
- }));
- fab.addEventListener('click',()=>panel.classList.toggle('open'));
- document.getElementById('cart-close').addEventListener('click',()=>panel.classList.remove('open'));
- render();
-})();
-</script>
+
 <script>
 (function(){
- const cart={},fab=document.getElementById('cart-fab'),panel=document.getElementById('cart-panel');
- const count=document.getElementById('cart-count'),lines=document.getElementById('cart-lines'),total=document.getElementById('cart-total');
- const money=n=>n.toLocaleString('es-EG')+' EGP';
- function render(){let qty=0,sum=0;lines.innerHTML='';Object.values(cart).forEach(p=>{qty+=p.qty;sum+=p.qty*p.price;const row=document.createElement('div');row.className='cart-line';row.textContent=p.name+' × '+p.qty+' — '+money(p.qty*p.price);lines.appendChild(row)});if(!qty)lines.innerHTML='<p>Tu carrito está vacío.</p>';count.textContent=qty;total.textContent=money(sum)}
- function fly(card){const visual=card.querySelector('.menu-visual'),r=visual.getBoundingClientRect(),target=fab.getBoundingClientRect(),el=document.createElement('div');el.className='fly-item';el.textContent=visual.querySelector('img')?'🍔':visual.textContent.trim()||'🍟';el.style.left=(r.left+r.width/2-23)+'px';el.style.top=(r.top+r.height/2-23)+'px';document.body.appendChild(el);requestAnimationFrame(()=>{el.style.transform='translate('+(target.left+target.width/2-r.left-r.width/2)+'px,'+(target.top+target.height/2-r.top-r.height/2)+'px) scale(.18) rotate(18deg)';el.style.opacity='.1'});setTimeout(()=>el.remove(),780)}
- document.querySelectorAll('.menu-add').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('.menu-card'),id=card.dataset.id;if(!cart[id])cart[id]={name:card.dataset.name,price:Number(card.dataset.price),qty:0};cart[id].qty++;fly(card);render()}));
- fab.addEventListener('click',()=>panel.classList.toggle('open'));document.getElementById('cart-close').addEventListener('click',()=>panel.classList.remove('open'));render();
+ const menu=document.getElementById('menu-catalog');
+ document.getElementById('open-menu').addEventListener('click',()=>{
+  menu.hidden=false;
+  menu.scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ document.getElementById('back-story').addEventListener('click',()=>{
+  menu.hidden=true;
+  document.getElementById('menu-entry').scrollIntoView({behavior:'smooth',block:'start'});
+ });
 })();
 </script>
 </body>
