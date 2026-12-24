@@ -193,16 +193,8 @@ resize();requestAnimationFrame(frame);
   return pieces;
  }
  function initCoffee(url){
-  /* El vaso permanece como una sola silueta transparente; solo se elevan hielos seleccionados. */
-  const whole=layer(coffee,url,'0% 0%,100% 0%,100% 100%,0% 100%',1);
-  const iceMasks=[
-   '35% 17%,45% 15%,49% 22%,43% 28%,35% 25%',
-   '52% 20%,62% 18%,68% 25%,62% 31%,54% 29%',
-   '69% 30%,79% 29%,82% 37%,75% 42%,68% 38%',
-   '40% 28%,49% 27%,53% 34%,46% 39%,39% 36%'
-  ];
-  const cubes=iceMasks.map((m,i)=>layer(coffee,url,m,10+i));
-  return {whole,cubes};
+  /* Café como pieza fotográfica completa: no se duplican fragmentos de hielo. */
+  return layer(coffee,url,'0% 0%,100% 0%,100% 100%,0% 100%',1);
  }
  removeFlatBackground(sources.burger,url=>{burger.dataset.ready='1';burger._pieces=initBurger(url)});
  removeFlatBackground(sources.coffee,url=>{coffee.dataset.ready='1';coffee._parts=initCoffee(url)});
@@ -220,7 +212,7 @@ resize();requestAnimationFrame(frame);
   burger.style.transform='translate(-50%,-50%) rotateY('+(pB*18-9)+'deg) rotateX('+(Math.sin(pB*Math.PI)*5)+'deg) scale('+(0.92+Math.sin(pB*Math.PI)*.08)+')';
   if(burger._pieces)burger._pieces.forEach((el,i)=>{const spread=Math.sin(pB*Math.PI),offset=(i-3)*spread*17;el.style.transform='translate3d(0,'+offset+'px,'+(Math.abs(i-3)*15+spread*18)+'px) rotateX('+(spread*(i%2?5:-5))+'deg)'});
   coffee.style.transform='translate(-50%,-50%) rotateY('+(pC*26-13)+'deg) rotateX('+(Math.sin(pC*Math.PI)*5)+'deg) scale('+(0.94+Math.sin(pC*Math.PI)*.06)+')';
-  if(coffee._parts)coffee._parts.cubes.forEach((el,i)=>{const spread=Math.sin(pC*Math.PI);el.style.transform='translate3d('+(Math.sin(pC*4+i)*spread*13)+'px,'+(-spread*(24+i*7))+'px,'+(20+i*8)*spread+'px) rotateY('+(pC*35+i*9)+'deg)'});
+  /* La taza completa gira y cambia de escala en perspectiva, sin deformar sus proporciones. */
  }
  document.getElementById('back-to-start').addEventListener('click',()=>scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
